@@ -162,18 +162,31 @@ fif() {
 
 alias xcode26='/Applications/Xcode-26.6.0.app/Contents/MacOS/Xcode'
 
-# Compress a video for sharing. Usage: compressShareVideo input [output]
+# Compress a video for sharing. Usage: compressShareVideo [-d] input [output]
+# -d deletes the input file after a successful compression.
 # Output defaults to output.mp4; if it exists, uses output_2.mp4, output_3.mp4, ...
+# When done, the file (not the path) is copied to the clipboard, so you can paste it in Slack.
 compressShareVideo() {
-  if [ "$#" -lt 1 ]; then
-    echo "Usage: compressShareVideo <input> [output]"; return 1
+  local delete_input=false
+  local args=()
+  local arg
+  for arg in "$@"; do
+    if [ "$arg" = "-d" ]; then
+      delete_input=true
+    else
+      args+=("$arg")
+    fi
+  done
+
+  if [ "${#args[@]}" -lt 1 ]; then
+    echo "Usage: compressShareVideo [-d] <input> [output]"; return 1
   fi
-  if [ ! -f "$1" ]; then
-    echo "Input file not found: $1"; return 1
+  if [ ! -f "${args[1]}" ]; then
+    echo "Input file not found: ${args[1]}"; return 1
   fi
 
-  local input="$1"
-  local output="${2:-output.mp4}"
+  local input="${args[1]}"
+  local output="${args[2]:-output.mp4}"
   local base="${output%.*}" ext="${output##*.}"
   local n=2
   while [ -e "$output" ]; do
@@ -189,5 +202,16 @@ compressShareVideo() {
     -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
     -movflags +faststart \
     -an \
-    "$output" && echo "Created: $output"
+    "$output" || return 1
+
+  echo "Created: $output"
+  if $delete_input; then
+    rm -- "$input" && echo "Deleted original: $input"
+  else
+    echo "Tip: Add -d to delete the original file after compression. Example: compressShareVideo -d \"$input\""
+  fi
+  osascript -e 'on run argv' \
+            -e 'set the clipboard to (POSIX file (item 1 of argv))' \
+            -e 'end run' "${output:A}" \
+    && echo "Copied file to clipboard. Paste it with Cmd+V."
 }
