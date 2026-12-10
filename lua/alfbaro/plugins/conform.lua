@@ -11,7 +11,7 @@ return {
         yaml = { "prettier" },
         markdown = { "prettier" },
         lua = { "stylua" },
-        python = { "isort", "black" },
+        python = { "ruff_organize_imports", "ruff_format" },
       },
       format_on_save = function(bufnr)
         local ignore_filetypes = { "oil" }
