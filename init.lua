@@ -1,11 +1,13 @@
--- xcode-select can point to an older Xcode whose ld rejects the newer CLT SDK (arm64e.x1),
--- which breaks tree-sitter parser builds. The CLT linker always matches its own SDK.
-if vim.fn.isdirectory("/Library/Developer/CommandLineTools") == 1 then
-  vim.env.DEVELOPER_DIR = "/Library/Developer/CommandLineTools"
-end
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
-require("alfbaro.lazy")
+-- bin/tree-sitter builds parsers with the CLT linker; a global DEVELOPER_DIR would also send
+-- xcrun (sourcekit-lsp) and xcodebuild to the CLT toolchain, which has no iOS SDK.
+vim.env.PATH = vim.fn.stdpath("config") .. "/bin:" .. vim.env.PATH
+
+-- Options load before plugins so 'background' is set once and the colorscheme loads once.
 require("alfbaro.core")
+require("alfbaro.lazy")
 
 vim.api.nvim_set_option_value("clipboard", "unnamedplus", { scope = "global" })
 vim.g.loaded_netrw = 1

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Xcode's older ld rejects the newer CLT SDK (arm64e.x1), so parser builds use the CLT toolchain.
+# Only Neovim puts this wrapper on PATH, so xcrun and xcodebuild keep the selected Xcode.
+self_dir=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$self_dir" | paste -sd: -)
+export PATH
+[ -d /Library/Developer/CommandLineTools ] && export DEVELOPER_DIR=/Library/Developer/CommandLineTools
+exec tree-sitter "$@"
