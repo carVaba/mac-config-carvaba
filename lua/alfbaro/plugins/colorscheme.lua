@@ -5,7 +5,7 @@ return {
     config = function()
 
       require("tokyonight").setup({
-        style = "day",
+        style = "moon",
       })
       -- load the colorscheme here
       vim.cmd([[colorscheme tokyonight]])

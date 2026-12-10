@@ -22,8 +22,7 @@ return {
       end,
     })
 
-    -- Look up sourcekit-lsp and enable it only when a Swift file opens.
-    -- This avoids a blocking `xcrun` call on every Neovim startup.
+    -- Enable sourcekit-lsp only when a Swift file opens.
     vim.api.nvim_create_autocmd("FileType", {
       pattern = "swift",
       once = true,
@@ -32,7 +31,7 @@ return {
           root_dir = function(bufnr, on_dir)
             on_dir(vim.fs.root(bufnr, { "Package.swift", ".git" }))
           end,
-          cmd = { vim.trim(vim.fn.system("xcrun -f sourcekit-lsp")) },
+          cmd = { "xcrun", "sourcekit-lsp" },
         })
         vim.lsp.enable("sourcekit")
       end,

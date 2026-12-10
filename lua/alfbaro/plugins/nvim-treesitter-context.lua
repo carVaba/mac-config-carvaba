@@ -1,6 +1,6 @@
 return {
   "nvim-treesitter/nvim-treesitter-context",
-  event = { "BufReadPost", "BufWritePost", "BufNewFile" },
+  event = "VeryLazy",
   opts = function()
     local tsc = require("treesitter-context")
     Snacks.toggle({

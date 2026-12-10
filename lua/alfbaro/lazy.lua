@@ -15,19 +15,17 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Make sure to setup `mapleader` and `maplocalleader` before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
-vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
-
--- Setup lazy.nvim
+-- `mapleader` and `maplocalleader` are set at the top of init.lua.
 require("lazy").setup({
   spec = {
-    -- import your plugins
     { import = "alfbaro.plugins" },
   },
   change_detection = {
       notify = false,
+  },
+  performance = {
+    rtp = {
+      disabled_plugins = { "gzip", "netrwPlugin", "tarPlugin", "tohtml", "tutor", "zipPlugin", "rplugin" },
+    },
   },
 })

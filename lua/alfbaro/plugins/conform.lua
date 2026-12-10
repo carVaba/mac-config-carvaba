@@ -1,6 +1,8 @@
 return {
   "stevearc/conform.nvim",
-  event = { "BufReadPre", "BufNewFile" },
+  event = "BufWritePre",
+  cmd = "ConformInfo",
+  keys = { { "<leader>mp", mode = { "n", "v" }, desc = "Format file or range (in visual mode)" } },
   config = function()
     local conform = require("conform")
 

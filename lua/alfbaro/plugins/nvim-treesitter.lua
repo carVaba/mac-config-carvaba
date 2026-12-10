@@ -7,6 +7,7 @@ return {
   lazy = false,
   build = ":TSUpdate",
   init = function()
+    local has_cli = vim.fn.executable("tree-sitter") == 1
     local highlight = function(bufnr, lang)
       if not vim.treesitter.language.add(lang) then
         return vim.notify(
@@ -50,7 +51,7 @@ return {
           vim.bo.indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
         end
 
-        if vim.fn.executable("tree-sitter") ~= 1 then
+        if not has_cli then
           vim.api.nvim_echo({
             { "tree-sitter CLI not found. Parsers cannot be installed.", "ErrorMsg" },
           }, true, {})
