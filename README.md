@@ -8,7 +8,7 @@ Also can do initial configuration for setup the dev environment on Mac
 
 ## 📦 Features
 
-- **Automated macOS Setup:** One-script installation for Homebrew, Ruby (Mise), Node.js, and CLI tools.
+- **Automated macOS Setup:** One-script installation for Homebrew, Ruby (rbenv), Node.js, and CLI tools.
 - **`Brewfile`:** Single source of truth for every brew package/cask this setup installs.
 - **`sync.sh`:** Idempotent — run it on a new Mac or an already-configured one to install/update everything.
 - **`update.sh`:** Reverse-sync — finds packages installed by hand on a Mac and offers to add them to `Brewfile`/`Brewfile.gui`.

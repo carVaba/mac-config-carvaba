@@ -111,10 +111,9 @@ sync_zshrc() {
 
 # --- 6. Misc one-off config (safe to re-run) ---
 configure_misc() {
-    log "Configuring Ruby via mise..."
-    eval "$(mise activate bash)"
-    mise settings ruby.compile=false
-    mise use --global ruby@3.4.3
+    log "Configuring Ruby via rbenv..."
+    rbenv install --skip-existing 3.1.2
+    rbenv global 3.1.2
 
     log "Setting macOS defaults..."
     defaults write -g ApplePressAndHoldEnabled -bool false

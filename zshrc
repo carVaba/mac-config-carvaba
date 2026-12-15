@@ -103,8 +103,6 @@ export VISUAL='nvim'
 # Created by `pipx` on 2026-04-08 01:11:42
 # export PATH="$PATH:/Users/computer_name/.local/bin"
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-
 eval "$(zoxide init zsh)"
 alias vim='nvim'
 alias vi='nvim'
