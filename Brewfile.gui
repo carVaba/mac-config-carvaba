@@ -8,7 +8,12 @@ cask "font-hack-nerd-font"
 
 # GUI applications
 cask "alfred"
+cask "android-studio"
+cask "device-mcp"
 cask "github"
 cask "markedit"
+cask "microsoft-edge"
+cask "obsidian"
 cask "proxyman"
+cask "slack"
 cask "sublime-text"
