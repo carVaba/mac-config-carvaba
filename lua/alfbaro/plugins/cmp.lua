@@ -17,6 +17,7 @@ return {
     "saadparwaiz1/cmp_luasnip", -- for autocompletion
     "rafamadriz/friendly-snippets", -- useful snippets
     "onsails/lspkind.nvim", -- vs-code like pictograms
+    "f3fora/cmp-spell", -- dictionary words (Spanish and English) in markdown
   },
   config = function()
     local cmp = require("cmp")
@@ -41,6 +42,14 @@ return {
         ["<C-Space>"] = cmp.mapping.complete(), -- show completion suggestions
         ["<C-e>"] = cmp.mapping.abort(), -- close completion window
         ["<CR>"] = cmp.mapping.confirm({ select = false, behavior = cmp.ConfirmBehavior.Replace }),
+        -- Tab accepts the suggestion, like Xcode and Sublime Text; without a menu it indents as usual
+        ["<Tab>"] = cmp.mapping(function(fallback)
+          if cmp.visible() then
+            cmp.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace })
+          else
+            fallback()
+          end
+        end, { "i", "s" }),
         ["<C-b>"] = cmp.mapping(function(fallback)
           if luasnip.jumpable(-1) then
             luasnip.jump(-1)
@@ -70,6 +79,15 @@ return {
           ellipsis_char = "...",
         }),
       },
+    })
+
+    -- markdown: words from the buffer first, then a few dictionary words
+    cmp.setup.filetype("markdown", {
+      sources = cmp.config.sources({
+        { name = "buffer" },
+        { name = "spell", max_item_count = 5, option = { keep_all_entries = false } },
+        { name = "path" },
+      }),
     })
   end,
 }
